@@ -1,0 +1,17 @@
+name: rag_basic
+description: Basic deterministic RAG evaluation scaffolding.
+provider: openai
+model: gpt-4.1-mini
+metrics:
+  - similarity
+  - rag_context_contains_answer
+  - rag_answer_context_overlap
+comparison_metric: similarity
+testcases_path: examples/data/rag_basic.jsonl
+output_dir: outputs/rag_basic
+max_concurrency: 1
+report_top_n: 5
+rag_mode: true
+extra_params:
+  temperature: 0.2
+  max_tokens: 256

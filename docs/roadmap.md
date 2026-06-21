@@ -1,31 +1,20 @@
 # Roadmap
 
-## Month 1: evaluation core
+## Current MVP
 
-- Config parsing and validation
-- JSONL and CSV testcase loading
-- Metric registry and baseline metrics
-- OpenAI provider client
-- CLI, dry-run mode, reports, and CI
+- Multi-provider target configuration
+- OpenAI, Anthropic, Gemini, and Ollama clients
+- Latency, token, and config-driven cost metadata
+- Classic and RAG proxy metrics
+- Comparison CSV and richer Markdown reports
 
-## Month 2: comparison and telemetry
+## Next
 
-- Compare multiple models in one config
-- Track latency, token usage, and estimated cost
-- Add retry and timeout policy controls
-- Store run metadata for historical comparisons
-
-## Month 3: RAG evals
-
-- Add context and retrieved-document fields
-- Evaluate retrieval quality and answer faithfulness
-- Support dataset slices by metadata
-- Produce RAG-specific reports
-
-## Later
-
-- Safety eval templates
-- Agent workflow evals
-- Observability integrations
-- Web dashboard
-- Custom metric packaging
+- Bounded async concurrency
+- Provider retry and fallback policies
+- Token and cost dashboards
+- LLM-as-judge metrics
+- RAG faithfulness metrics
+- Dataset versioning
+- Agent workflow tracing
+- CI regression gates

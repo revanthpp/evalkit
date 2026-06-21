@@ -1,0 +1,51 @@
+name: model_comparison_v1
+description: Benchmark the same instruction-following suite across multiple providers.
+
+metrics:
+  - exact_match
+  - similarity
+  - length_deviation
+
+comparison_metric: similarity
+testcases_path: examples/data/instruction_following.jsonl
+output_dir: outputs/model_comparison
+max_concurrency: 1
+report_top_n: 5
+
+targets:
+  - name: openai_gpt_4_1_mini
+    provider: openai
+    model: gpt-4.1-mini
+    extra_params:
+      temperature: 0.2
+      max_tokens: 256
+    pricing:
+      input_per_1m_tokens: 0.0
+      output_per_1m_tokens: 0.0
+
+  - name: anthropic_claude_sonnet
+    provider: anthropic
+    model: claude-sonnet-4-5
+    extra_params:
+      temperature: 0.2
+      max_tokens: 256
+    pricing:
+      input_per_1m_tokens: 0.0
+      output_per_1m_tokens: 0.0
+
+  - name: gemini_flash
+    provider: gemini
+    model: gemini-2.5-flash
+    extra_params:
+      temperature: 0.2
+      max_output_tokens: 256
+    pricing:
+      input_per_1m_tokens: 0.0
+      output_per_1m_tokens: 0.0
+
+  - name: ollama_llama_local
+    provider: ollama
+    model: llama3.2
+    extra_params:
+      temperature: 0.2
+      base_url: http://localhost:11434
