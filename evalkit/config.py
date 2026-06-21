@@ -2,7 +2,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
+
+from evalkit.types import ModelTarget
 
 
 class EvalConfig(BaseModel):
@@ -10,13 +12,17 @@ class EvalConfig(BaseModel):
 
     name: str
     description: str | None = None
-    model: str
-    provider: str
+    model: str | None = None
+    provider: str | None = None
     metrics: list[str]
     testcases_path: str
     output_dir: str
     max_concurrency: int = 1
     extra_params: dict[str, Any] = Field(default_factory=dict)
+    targets: list[ModelTarget] | None = None
+    comparison_metric: str | None = None
+    report_top_n: int = 5
+    rag_mode: bool = False
 
     @field_validator("metrics")
     @classmethod
@@ -31,6 +37,32 @@ class EvalConfig(BaseModel):
         if value < 1:
             raise ValueError("max_concurrency must be >= 1")
         return value
+
+    @field_validator("report_top_n")
+    @classmethod
+    def require_positive_report_count(cls, value: int) -> int:
+        if value < 1:
+            raise ValueError("report_top_n must be >= 1")
+        return value
+
+    @model_validator(mode="after")
+    def require_targets_or_legacy_model(self) -> "EvalConfig":
+        if not self.targets and (not self.provider or not self.model):
+            raise ValueError("Provide either targets or legacy provider/model fields")
+        return self
+
+    def resolved_targets(self) -> list[ModelTarget]:
+        if self.targets:
+            return self.targets
+        if self.provider and self.model:
+            return [
+                ModelTarget(
+                    provider=self.provider,
+                    model=self.model,
+                    extra_params=self.extra_params,
+                )
+            ]
+        raise ValueError("Provide either targets or legacy provider/model fields")
 
 
 def load_eval_config(path: str | Path) -> EvalConfig:

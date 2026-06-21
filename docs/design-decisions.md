@@ -1,33 +1,29 @@
 # Design Decisions
 
-## Config-driven evals
+## Structured generation responses
 
-Eval definitions live in YAML so a run can be reviewed, versioned, and repeated without changing Python code. Unknown fields are ignored to keep room for future schema growth.
+Provider clients return `GenerationResponse` instead of plain strings. The runner can now treat text, latency, token usage, estimated cost, and safe provider metadata as one structured contract.
 
-## CLI first
+## Config-driven cost estimates
 
-A CLI is easy to run locally, automate in CI, and wire into later orchestration. The project starts with Typer because it keeps commands typed and readable without much ceremony.
+Pricing changes frequently, so `evalkit` does not hardcode provider rates. Cost is calculated only when pricing values are supplied in config, and reports label it as an estimate.
 
-## Model provider abstraction
+## Native provider clients
 
-`BaseLLMClient` keeps provider-specific HTTP details out of the runner. New providers should add a client and update `build_client`, not spread conditional logic across the codebase.
+OpenAI, Anthropic, Gemini, and Ollama use their native API shapes. This keeps provider-specific behavior isolated and makes the abstraction honest instead of hiding differences behind an compatibility layer.
 
 ## Metric registry
 
-The runner asks the registry for metrics by name. This makes configs stable, metric discovery explicit, and future plugin-like metric loading straightforward.
+The runner resolves metrics by name through a registry. This keeps YAML configs stable and prevents the runner from importing metric implementations directly.
 
-## Structured outputs
+## Deterministic RAG proxies
 
-The project writes JSONL for per-case analysis, JSON for summaries, and Markdown for human review. This keeps the MVP useful before any dashboard exists.
+The RAG metrics are simple lexical checks. They are not semantic faithfulness measures, but they are deterministic, cheap, and useful for early regression tests.
 
-## No concurrency in Month 1
+## Dry-run mode
 
-`max_concurrency` is part of the config because it is clearly part of the product surface, but Month 1 stays sequential to keep failures, rate limits, and output ordering simple.
+Dry runs validate config, testcase loading, metric names, multi-target resolution, output writing, and report rendering without secrets or provider availability.
 
-## Known limitations
+## Deferred concurrency
 
-- Reference metrics do not capture semantic correctness well.
-- There is no provider retry policy yet.
-- Live runs only support OpenAI.
-- No token, cost, or latency telemetry is captured.
-- Reports are intentionally static files.
+`max_concurrency` remains in config because it belongs in the future product surface. The MVP stays sequential to keep ordering deterministic and failure modes easy to reason about.
