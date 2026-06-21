@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.egg-info/
+dist/
+htmlcov/
+outputs/

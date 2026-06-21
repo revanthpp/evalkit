@@ -1,0 +1,10 @@
+{"id":"yes-no-1","input":"Answer only yes or no: Is water wet?","expected_output":"yes","metadata":{"category":"yes_no"}}
+{"id":"summary-1","input":"Summarize in three words: Python is a programming language known for readability.","expected_output":"Readable programming language","metadata":{"category":"summarization"}}
+{"id":"rewrite-1","input":"Rewrite formally: thanks for the help","expected_output":"Thank you for your assistance.","metadata":{"category":"rewriting"}}
+{"id":"list-1","input":"List three primary colors separated by commas.","expected_output":"red, blue, yellow","metadata":{"category":"list_generation"}}
+{"id":"classify-1","input":"Classify sentiment as positive, neutral, or negative: I love this tool.","expected_output":"positive","metadata":{"category":"classification"}}
+{"id":"definition-1","input":"Define API in one short sentence.","expected_output":"An API lets software systems communicate with each other.","metadata":{"category":"definition"}}
+{"id":"extract-1","input":"Extract the email: Contact Sam at sam@example.com today.","expected_output":"sam@example.com","metadata":{"category":"extraction"}}
+{"id":"format-1","input":"Format as JSON with key status and value ok.","expected_output":"{\"status\":\"ok\"}","metadata":{"category":"formatting"}}
+{"id":"yes-no-2","input":"Answer only yes or no: Is 2 greater than 5?","expected_output":"no","metadata":{"category":"yes_no"}}
+{"id":"rewrite-2","input":"Rewrite as a friendly sentence: submit the report now","expected_output":"Please submit the report now.","metadata":{"category":"rewriting"}}
